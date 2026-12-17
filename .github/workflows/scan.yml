@@ -1,0 +1,35 @@
+name: Alpha Stock Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 23 * * 1-5'
+
+permissions: {}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Scan stock market
+        shell: python
+        env:
+          KEY: ${{ secrets.ALPACA_KEY_ID }}
+          SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          import os, json, datetime
+          import urllib.request, urllib.parse
+
+          key = os.environ["KEY"]
+          secret = os.environ["SECRET"]
+
+          if not key.startswith("PK") or not secret:
+              raise SystemExit("Missing Alpaca paper credentials")
+
+          stocks = [
+              "SPY","AAPL","MSFT","NVDA","AMZN",
+              "GOOGL","META","AMD","JPM","COST",
+              "ALKS","NET","ORCL","JBL","CRWV",
+              "CIEN","SNDK","STX","WDC","TSLA
