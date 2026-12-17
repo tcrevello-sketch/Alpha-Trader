@@ -1,35 +1,68 @@
 name: Alpha Stock Scanner
-
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 23 * * 1-5'
-
 permissions: {}
-
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-
+    timeout-minutes: 4
     steps:
-      - name: Scan stock market
+      - name: Check delayed daily prices and volume
         shell: python
         env:
           KEY: ${{ secrets.ALPACA_KEY_ID }}
           SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
-          import os, json, datetime
-          import urllib.request, urllib.parse
-
-          key = os.environ["KEY"]
-          secret = os.environ["SECRET"]
-
-          if not key.startswith("PK") or not secret:
-              raise SystemExit("Missing Alpaca paper credentials")
-
-          stocks = [
-              "SPY","AAPL","MSFT","NVDA","AMZN",
-              "GOOGL","META","AMD","JPM","COST",
-              "ALKS","NET","ORCL","JBL","CRWV",
-              "CIEN","SNDK","STX","WDC","TSLA
+          import datetime as dt, json, os, urllib.request, urllib.parse, urllib.error
+          from zoneinfo import ZoneInfo
+          symbols = 'SPY AAPL MSFT NVDA AMZN GOOGL META AMD JPM COST ALKS NET ORCL JBL CRWV CIEN SNDK STX WDC TSLA PLTR AVGO NFLX MU INTC'.split()
+          def score(rows, spy):
+              if len(spy)<50 or [b['t'] for b in rows[-50:]] != [b['t'] for b in spy[-50:]]:
+                  return None
+              c = rows[-1]['c']
+              ma = sum(b['c'] for b in rows[-50:])/50
+              volume = sum(b['vw']*b['v'] for b in rows[-20:])/20
+              edge = 100*(c/rows[-21]['c'] - spy[-1]['c']/spy[-21]['c'])
+              return edge,c,ma,volume,'Pass' if c>5 and c>ma and volume>5000000 and edge>0 else 'Skip'
+          def main():
+              key,secret = os.getenv('KEY','').strip(),os.getenv('SECRET','').strip()
+              if not key.startswith('PK') or not secret:
+                  raise SystemExit('Set ALPACA_KEY_ID and ALPACA_SECRET_KEY in Actions secrets. Paper keys only.')
+              now = dt.datetime.now(dt.timezone.utc)
+              ny = now.astimezone(ZoneInfo('America/New_York'))
+              day = ny.date() if ny.hour>=17 else ny.date()-dt.timedelta(days=1)
+              params = dict(symbols=','.join(symbols),timeframe='1Day',feed='sip',adjustment='split',
+                            start=str(day-dt.timedelta(days=110)),end=min(now-dt.timedelta(minutes=20),
+                            dt.datetime.combine(day,dt.time(23,59),ny.tzinfo)).isoformat(),limit=10000)
+              data = {}
+              while True:
+                  url = 'https://data.alpaca.markets/v2/stocks/bars?'+urllib.parse.urlencode(params)
+                  req = urllib.request.Request(url,headers={'APCA-API-KEY-ID':key,'APCA-API-SECRET-KEY':secret})
+                  try:
+                      with urllib.request.urlopen(req,timeout=30) as response:
+                          page = json.load(response)
+                  except urllib.error.HTTPError as e:
+                      raise SystemExit(f'Alpaca HTTP {e.code}. Check paper credentials and delayed SIP access.')
+                  for s,bars in (page.get('bars') or {}).items():
+                      data.setdefault(s,[]).extend(bars)
+                  if not page.get('next_page_token'): break
+                  params['page_token']=page['next_page_token']
+              spy = data.get('SPY',[])
+              if len(spy)<50: raise SystemExit('Insufficient SPY history.')
+              date = spy[-1]['t'][:10]
+              results,missing = [],[]
+              for s in symbols[1:]:
+                  r = score(data.get(s,[]),spy)
+                  if r is None: missing.append(s)
+                  else: results.append((*r,s))
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+                  print(f'## Delayed SIP data through {date} | {len(results)}/24 watchlist names',file=report)
+                  print('Historical screen only. No quotes, orders, fills or portfolio changes. Check the session date before use.\n',file=report)
+                  print('|Ticker|20-day lead vs SPY (pp)|Close|50-day average|20-day avg dollar volume|Screen|\n|---|---:|---:|---:|---:|---|',file=report)
+                  for edge,c,ma,v,status,s in sorted(results,reverse=True):
+                      print(f'|{s}|{edge:+.2f}|{c:.2f}|{ma:.2f}|{v:,.0f}|{status}|',file=report)
+                  if missing: print('\nMissing or mismatched history for '+', '.join(missing),file=report)
+              if not results: raise SystemExit('No aligned watchlist data.')
+          if __name__ == '__main__': main()
