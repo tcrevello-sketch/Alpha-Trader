@@ -1,0 +1,54 @@
+name: Alpha Swarm connection check (Dec 17)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 15 17 12 *'
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check date and run attempt
+        id: gate
+        shell: bash
+        run: |
+          if [[ "$(date -u +%F)" == "2026-12-17" && "$GITHUB_RUN_ATTEMPT" == "1" ]]; then
+            echo "today=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check Swarm model and JSON access
+        if: steps.gate.outputs.today == 'true'
+        env:
+          REVIEW_KEY: ${{ secrets.ALPHA_REVIEW_KEY }}
+        shell: python
+        run: |
+          import json, os, urllib.request, urllib.error
+          def note(message):
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  print(message, file=out)
+              print(message)
+          def fail(message):
+              note(message)
+              raise SystemExit(1)
+          key=os.environ.get('REVIEW_KEY','').strip()
+          if not key:
+              fail('ALPHA_REVIEW_KEY missing or empty.')
+          payload={'model':'gpt-4.1-mini','max_completion_tokens':32,'temperature':0,
+                   'response_format':{'type':'json_object'},
+                   'messages':[{'role':'user','content':'Return only a JSON object with the single key status and string value ok.'}]}
+          req=urllib.request.Request('https://api.openai.com/v1/chat/completions',
+              data=json.dumps(payload).encode(), headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+          try:
+              class NoRedirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,*args): return None
+              opener=urllib.request.build_opener(NoRedirect())
+              with opener.open(req,timeout=30) as response:
+                  result=json.load(response)
+              if json.loads(result['choices'][0]['message']['content']) != {'status':'ok'}:
+                  fail('Unexpected JSON response.')
+          except urllib.error.HTTPError as e:
+              fail('Swarm check failed. OpenAI HTTP status '+str(e.code))
+          except Exception:
+              fail('Swarm check failed during connection or JSON validation.')
+          note('Swarm API key and model JSON test passed. No market data sent or orders processed.')
+
