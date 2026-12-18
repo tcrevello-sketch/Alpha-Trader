@@ -1,6 +1,6 @@
 # Alpha · Crypto · five-minute paper simulation
 
-2026-12-18T12:23:10+00:00 · USD · separate from the daily comparison · no brokerage orders
+2026-12-18T13:22:09+00:00 · USD · separate from the daily comparison · no brokerage orders
 
 33 eligible · 33 checked · 33 fresh quotes · 0 momentum · 0 breakouts
 
@@ -32,4 +32,4 @@ Date | Book | Side | Symbol | Units | Price | Cost | Cash change
 
 Alpaca US crypto or IEX shares with prior SIP daily bars. Fresh quotes only. Signals can expire. Stops are checked at scans and can gap. No dividend credit. Full state embedded below.
 
-<!-- FAST2 7b16e2c6ba6773c3827129745843631c01b1ae58bdaa65457f17622c4e0ea205:eNq9kstugzAQRf9ltnWobR4Glm2/oElXVRYuTArFwZENiVCUf+/wiNpUqtRVJSTG3Os58+AM2tsd5CC5TFZCrkQKDN60R8jb3hiKrW085Gd4rn0zvgvtK8gF55zBDpE0Cio0JYkXBgfUzVU+YFvW7fss9K3HrjNIvtctg6M2Pc7GgKwn63xHqci4Pmm3vyVNlgUW/IKbhD8Sb5DBCN04XaL7XyqZiwqLabxjbOsW8s71yKDUtRnGah42j/cv6yfKFWehTAIpVcwiFSdZECoZs0REiQpEKEMWciVp6lGQRZJFkVLE4PH2smRrcPi+Z7WRYR5n9NxxnnNOa99Zt9dUm6RWa99ZN8wtVLZ3X7eFFKmQMH+eiiTCB8WtNrPf4DhLPx/22l0bdHis8VTq4ef/NgvLBW8s1RBnmcjSlEE3LmaRjpS1tjQkcfkEmpjJmg== -->
+<!-- FAST2 9b7c08bee3e97ee13b580a47f58d04f25fafdf960881aa9629871a6dde9cff14:eNq9kstOwzAQRf9ltrjGdh5usgS+gJYV6sI0UxLixpWdtIqq/juTRwVFQmKFFCmT3Os58/AZTHA7yEEJlS6kWsglMHgzASFvOmspdq4OkJ/huQr18N6aUEIuhRAMdoikUVCiLUi8MDigqa/yAZuiat4noWsCtq1F8r1uGByN7XAycrKenA8tpSLj6mT8/pY0WmYY/wU3Cn8k3iD5AF17U6D/XyqZtyVux/EOsasayFvfIYPCVLYfqnlYP96/rJ4oV5JFKuVK6YTFOkkzHmmVsFTGqeYyUhGLhFY09ZhnsWJxrDUxRLK5zNlq7L/vWa9VlCcZPXdC5ELQ2nfO7w3VpqjVKrTO91MLpev812mp5FJGMP0eiyTCB8WNsZPf4jDLMH3sjb826PFY4akw/c/7NgnzgWAd1ZBkmRrvUDssZpaOlLVyNCR5+QSYksmD -->
