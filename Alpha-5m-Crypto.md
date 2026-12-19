@@ -1,13 +1,14 @@
 # Alpha · Crypto · five-minute paper simulation
 
-2026-12-19T01:25:45+00:00 · USD · separate from the daily comparison · no brokerage orders
+2026-12-19T02:10:44+00:00 · USD · separate from the daily comparison · no brokerage orders
 
-33 eligible · 33 checked · 32 fresh quotes · 0 momentum · 1 breakouts
+33 eligible · 33 checked · 33 fresh quotes · 0 momentum · 2 breakouts
 
 ## Risk · $1,000.00 · +0.00%
 
 Cash $1000.00 · settled $1000.00 · fees $0.00 · worst drawdown 0.00%
 
+- Pending Buy CRV/USD · entry · 2026-12-19T02:10:44+00:00
 
 ## Swarm · $10,000.00 · +0.00%
 
@@ -32,4 +33,4 @@ Date | Book | Side | Symbol | Units | Price | Cost | Cash change
 
 Alpaca US crypto or IEX shares with prior SIP daily bars. Fresh quotes only. Signals can expire. Stops are checked at scans and can gap. No dividend credit. Full state embedded below.
 
-<!-- FAST2 9eee03b789e9c49467f2b0865a7735e11d1e2fbb2cbbc1331881f636c441addd:eNq9Ul1rwjAU/S95XcyStElN39zHmzCYTgbiQ2bj7BobSVqliP99t7YqDgZ7GhSa3HPuPefemwPSwa1QijjlcsD4gA0RRh86GJSWtbVwdq4IKD2g1zwU7X+pwxqljFKK0coYwOCwNjYD8IjR1ujiDG9NmeXlZwfUZTBVZQ3w5guMdtrWpiMSoO6dDxWUAuJkr/3mVulE6cXIL3In4I+KN5KkFZ16nRn/v6pAXq7N8jTe9uzyEqWVrw1Gmc5t07p5mD7ev02eoJZQKpaEq0jgWCSUkQRLOuQxUYoJhSOaME5xe02AINWQyGhx7EsVprlZ8pRHqVDw3VGaUgo7Xzm/0WCMQ595qJxvOv9rV/trNuNMUYa6cOdwNJo99xY5EfEQg3KSRJA6mo3eeyQhNFZYEsakTARg40tfnEiOY0hlEJ68jK9haEQoAqpctI18gWSpbWfLmnZfMLn5JQeiG+3P0/Rml5t9ppufj7sDQlcmWAc9w2g5iwVGVfsKemgH5XMHG2HHb4uF40M= -->
+<!-- FAST2 87365e7eb9bba2835301b16fdec11b576d4f39942a5a5c29246faf2e4b9760e8:eNq9U02P2yAU/C9cy1LAgI2P+1GpUtVDNu0liioak8QNMSnYSa1V/nsfdtbbrNQ9rmTJ2DO8mfcYnpCJfo1KxClXN4zfsAJh9NNEi8qmcw7W3u8iKp/QrI679F6ZuEUlo5RitLYWMFhsrasAPGN0sGb3DB9sU9XNJu26m33/+O3xPi1N+6+enlMO9FKID5SWlCb5rtpYIHEJNfbmzyHUK/BDCcuUlgqj320PEkVWEF0oRQUvJEaxroCEbrsepY9NY1xSO3rX7e2Pfefa+uCAkRPgn89gtWuibVtnwfliidHRuM6O1gkIn3yIYIIC8fFkwv6694FyaZ/8ZwAD8DKDNxWvJEkSnQdT2fC+qkBebe1qOPC09nWDyjZ0FqPK1K5Pbm7nd+NJLqTWQhGuM4mFzCkjOVa04IJozaTGGc0Zpzh95kBQuiAqW54vpXa2v4rdnGel1PBMMVj7sE9Z4dBnHVsf+tH/1nfhZTfjTFOOxt+vHWYkV1gonWsiqIC9UwwXQwxwypSkEpBPn79cEEGokICIXAmRoNnD1/uH2VQyy3LMCDSn8tTNL9Adspa8OZsODca3mKTw5GeZ0hzG2zQZGRxkUCfYY21Plelf38YRiKNAdB5GApPnTAqM2hSSC3QE4drDgbHzX5yXEoY= -->
