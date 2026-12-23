@@ -197,7 +197,7 @@ jobs:
           def book(start):
               return dict(cash=start,held={},pending={},unsettled=[],value=start,peak=start,worst=0,fees=0)
           def verify(st):
-              require(st['format']==2 and set(st['books'])==({'Trader','Swarm','Risk'} | ({'V2'} if 'race' in st and not st['coin'] else set())),'Unknown ledger')
+              require(st['format']==2 and set(st['books'])==({'Trader','Swarm','Risk'} | ({'V2'} if 'race' in st else set())),'Unknown ledger')
               for name,b in st['books'].items():
                   cash=1000 if name=='Risk' else 10000
                   fees=0; held={}
@@ -306,10 +306,19 @@ jobs:
                       st.update(dailykey=iso(end),daily=summary)
                       del rows
                   except Exception:events.append('Daily history failed. Momentum entries paused.')
-              if st.get('hourkey')!=hour:
+              if st.get('hourkey')!=hour or (coin and 'pulse' not in st):
                   try:
                       rows=history(coin,assets,'1Hour',now-(2 if coin else 9)*DAY,now-dt.timedelta(seconds=1),'iex')
                       if not rows:raise ValueError()
+                      if coin:
+                          endhour=now.astimezone(UTC).replace(minute=0,second=0,microsecond=0)
+                          pulse={}
+                          for sym,bars in rows.items():
+                              last=[x for x in bars if ts(x['t'])<endhour][-24:]
+                              if len(last)!=24 or any(ts(x['t'])!=endhour-dt.timedelta(hours=24-i) or x['c']<=0 for i,x in enumerate(last)):continue
+                              dollars=sum((x.get('vw') or x['c'])*(x.get('v') or 0) for x in last)
+                              pulse[sym]=[last[0]['o'],last[-6]['o'],max(x['h'] for x in last[-6:]),dollars]
+                          st['pulse']=pulse
                       signals={k:v for k,r in rows.items() if (v:=breakout(r,now,coin))}
                       st.update(hourkey=hour,hourly=signals)
                   except Exception:events.append('Hourly history failed. Breakout entries paused.')
@@ -319,10 +328,11 @@ jobs:
               qty=float((Decimal(str(max(0,cap-.01)))/Decimal(str(ask*(1+fee))))//step*step)
               if qty<float(asset.get('min_order_size') or 0):return 0
               return qty if coin else int(qty)
-          def room(b,risk,qs):
+          def room(b,risk,qs,fast=False):
               if risk:return min(250,available(b))
               if any(s not in qs for s in b['held']): return 0
               exposure=sum(qs[s]['ap']*h['shares'] for s,h in b['held'].items())
+              if fast:return math.floor(100*min(.30*(exposure+b['cash']),available(b),max(0,.90*(exposure+b['cash'])-exposure)))/100
               return min(2000,available(b),max(0,math.floor((.6*(exposure+b['cash'])-exposure)*100)/100))
           def trigger(h,bid,coin,risk):
               h['high']=max(h.get('high',h['entry']),bid)
@@ -350,7 +360,7 @@ jobs:
                       if q['spread']>.30 or p>o['maxprice'] or (not coin and not risk and p<=5):
                           if not coin:events.append(f"{name} {s} cancelled: spread {q['spread']}%, ask {p}, limit {o['maxprice']:.4f}, minimum price rule {not risk}")
                           del b['pending'][s];continue
-                      cap=min(room(b,risk,qs),o['budget'])
+                      cap=min(room(b,risk,qs,coin and name=='V2'),o['budget'])
                       qty=min(o['qty'],size(assets[s],cap,p,fee,coin))
                       if qty<=0 or qty>q['as']:
                           if not coin:events.append(f"{name} {s} waiting: quantity {qty}, ask size {q['as']}, budget {cap}")
@@ -373,7 +383,11 @@ jobs:
               if only is not None:return touched
               for s,h in b['held'].items():
                   if s in b['pending'] or not valid(qs.get(s),ts(clock())):continue
-                  why=trigger(h,qs[s]['bp'],coin,risk)
+                  if coin and name=='V2':
+                      bid=qs[s]['bp']
+                      h['high']=max(h['high'],bid)
+                      why='stop' if bid<=.94*h['entry'] else 'trailing' if h['high']>=1.08*h['entry'] and bid<=.96*h['high'] else None
+                  else:why=trigger(h,qs[s]['bp'],coin,risk)
                   if why:b['pending'][s]=dict(side='Sell',reason=why,at=clock() if coin else dt.datetime.now(UTC).isoformat())
               return touched
           def panel(st,s,m,events):
@@ -400,12 +414,19 @@ jobs:
               if any(s not in qs for s in b['held']):return
               used=sum(o.get('budget',0) for o in b['pending'].values())
               left=available(b)-used
-              if not risk:left=min(left,.6*b['cash']-.4*sum(qs[s]['ap']*h['shares'] for s,h in b['held'].items())-used)
+              fast=coin and name=='V2'
+              if fast:
+                  exposure=sum(qs[s]['ap']*h['shares'] for s,h in b['held'].items())
+                  left=min(left,.90*(b['cash']+exposure)-exposure-used)
+              elif not risk:left=min(left,.6*b['cash']-.4*sum(qs[s]['ap']*h['shares'] for s,h in b['held'].items())-used)
               if name=='Swarm' and not env.get('AI','').strip():events.append('Swarm reviews paused: missing key');return
               for s,m in rank:
                   if len(b['held'])+len(b['pending'])>=(4 if risk else 3):break
                   if s in b['held'] or s in b['pending'] or s in touched:continue
                   q=qs[s]; cap=min(250 if risk else 2000,math.floor(left*100)/100)
+                  if fast:
+                      cap=math.floor(100*min(left,room(b,False,qs,True),m['liquid_cap'],q['as']*q['ap'],q['bs']*q['bp']))/100
+                      if cap<25:continue
                   if cap<1:break
                   if q['spread']>.30 or not valid(q,ts(clock())):continue
                   qty=size(assets[s],cap,q['ap'],.0025 if coin else .001,coin)
@@ -458,9 +479,10 @@ jobs:
                   out.append('')
               if 'race' in st:
                   r=st['race']
-                  out+=['## V2 versus SPY','',f"Start {r['start']} at SPY bid {r['base']}. Target through March 16, 2027: strictly positive excess return after modeled costs. Price returns only.",'']
+                  label='BTC/USD' if st['coin'] else 'SPY'
+                  out+=[f'## V2 versus {label}','',f"Start {r['start']} at {label} bid {r['base']}. Target through March 16, 2027: strictly positive excess return after modeled costs. Price returns only.",'']
                   if 'edge' in r:
-                      out+=[f"Last matched scan {r['asof']} · V2 {r['net']:+.3f}% · SPY {r['spy']:+.3f}% · excess {r['edge']:+.3f} pp · SPY worst sampled drawdown {r['worst']:.2f}%",'']
+                      out+=[f"Last matched scan {r['asof']} · V2 {r['net']:+.3f}% · {label} {r['spy']:+.3f}% · excess {r['edge']:+.3f} pp · {label} worst sampled drawdown {r['worst']:.2f}%",'']
               out+=['## Swarm reviews today','']+['- '+s+' · '+r['status'] for s,r in st['checks'].items()]
               out+=['','## Latest simulated fills','','Date | Book | Side | Symbol | Units | Price | Cost | Cash change','---|---|---|---|---:|---:|---:|---:']
               for x in reversed(st['trades'][-25:]):out.append('|'.join(str(x[k]) for k in ('day','book','side','symbol','shares','price','cost','change')))
@@ -481,13 +503,33 @@ jobs:
               events.append(f'V2 eligible after filters: {len(keep)} of {len(regular)}')
               return sorted(keep,key=lambda x:-x[1]['lead_pp']/max(1,x[1]['vol20_pct']))
 
+          def crypto_rank(st,qs,events):
+              hour=dt.datetime.now(UTC).strftime('%Y%m%d%H')
+              bars=st.get('pulse',{}) if st.get('hourkey')==hour else {}
+              btc='BTC/USD'
+              if btc not in bars or not valid(qs.get(btc),dt.datetime.now(UTC)) or min(bars[btc][:2])<=0:
+                  events.append('V2 waiting for complete BTC hourly bars and fresh quote')
+                  return []
+              ref=qs[btc]['bp']/bars[btc][0]-1
+              limit=0.005 if ref<-.03 else .01
+              recent={t['symbol'] for t in st['trades'] if t['book']=='V2' and t['side']=='Sell' and now-ts(t['quote_time'])<dt.timedelta(hours=6)}
+              ranked=[]
+              for s,(opening,six,high,dollars) in bars.items():
+                  if s==btc or s in recent or s not in qs or min(opening,six,high)<=0 or dollars*limit<25:continue
+                  q=qs[s]; p=q['bp']; ret=p/opening-1; short=p/six-1
+                  if q['spread']>.30 or ret<=max(0,ref) or short<.01 or short>.25 or p<.97*high:continue
+                  ranked.append((s,dict(liquid_cap=dollars*limit,lead_pp=100*(ret-ref),gain6_pct=100*short,score=short+.5*(ret-ref))))
+              events.append(f'Crypto V2: {len(bars)} complete 24h series, {len(ranked)} signals, BTC 24h {ref:+.2%}')
+              return sorted(ranked,key=lambda x:-x[1]['score'])
+
           def compare(st,qs,events):
+              benchmark='BTC/USD' if st['coin'] else 'SPY'
               b=st['books']['V2']; r=st['race']
               at=dt.datetime.now(UTC)
-              if not all(valid(qs.get(s),at) for s in ['SPY',*b['held']]):
+              if not all(valid(qs.get(s),at) for s in [benchmark,*b['held']]):
                   events.append('V2 comparison paused: incomplete fresh marks')
                   return
-              p=qs['SPY']['bp']
+              p=qs[benchmark]['bp']
               total=money(b['cash']+sum(qs[s]['bp']*h['shares'] for s,h in b['held'].items()))
               r['high']=max(p,r['high'])
               r['worst']=min(r['worst'],100*(p/r['high']-1))
@@ -540,8 +582,8 @@ jobs:
                       risk.append((s,dict(volume_multiple=hours[s][0])))
               regular.sort(key=lambda x:-x[1]['lead_pp']);risk.sort(key=lambda x:-x[1]['volume_multiple'])
               st['leaders']=[s for s,m in regular[:25]+risk[:10]]
-              if not coin and 'race' not in st and valid(qs.get('SPY'),dt.datetime.now(UTC)):
-                  p=qs['SPY']['bp']
+              if 'race' not in st and valid(qs.get(benchmark),dt.datetime.now(UTC)):
+                  p=qs[benchmark]['bp']
                   st['race']=dict(start=clock(),base=p,high=p,worst=0)
                   st['books']['V2']=book(10000)
               new_orders={}
@@ -549,17 +591,17 @@ jobs:
               seen={}
               for name in order:
                   seen[name]=process(st,name,qs,assets,nextday,events)
-              if not coin:
+              if order:
                   exits={n:{s for s,o in st['books'][n]['pending'].items() if o['side']=='Sell' and 'due' not in o} for n in order}
                   symbols=set().union(*exits.values())
                   for delay in (1,3):
-                      if not symbols or ts(clock())+dt.timedelta(seconds=delay+5)>=cl:break
+                      if not symbols or (cl and ts(clock())+dt.timedelta(seconds=delay+5)>=cl):break
                       time.sleep(delay)
-                      try: newer=quotes(False,symbols)
+                      try: newer=quotes(coin,symbols)
                       except Exception:
                           events.append('Exit quote retry failed')
                           continue
-                      if dt.datetime.now(UTC)>=cl:break
+                      if cl and dt.datetime.now(UTC)>=cl:break
                       for s,q in newer.items():
                           if s in st['marks'] and abs(q['bp']/st['marks'][s]-1)<=.45:
                               qs[s]=q
@@ -572,19 +614,20 @@ jobs:
               for name in order:
                   touched=seen[name]
                   if not cl or ts(clock())+dt.timedelta(minutes=5)<cl:
-                      rank=v2rank(regular,daily,qs,events,st) if name=='V2' else risk if name=='Risk' else regular
+                      rank=(crypto_rank(st,qs,events) if coin else v2rank(regular,daily,qs,events,st)) if name=='V2' else risk if name=='Risk' else regular
                       entries(st,name,rank,qs,assets,touched,events)
                   new_orders[name]=set(st['books'][name]['pending'])-touched-set(st['books'][name]['held'])
-              if not coin:
-                  # Recheck new stock signals once before the runner exits.
+              if coin:new_orders={k:v for k,v in new_orders.items() if k=='V2'}
+              if new_orders:
+                  # Recheck new signals once before the runner exits.
                   names={s for orders in new_orders.values() for s in orders}
-                  if names and ts(clock())+dt.timedelta(seconds=20)<cl and ts(clock())-now<dt.timedelta(minutes=4):
+                  if names and (not cl or ts(clock())+dt.timedelta(seconds=20)<cl) and ts(clock())-now<dt.timedelta(minutes=4):
                       try:
-                          later=quotes(False,names)
+                          later=quotes(coin,names)
                       except Exception:
                           later={}
-                          events.append('Stock recheck unavailable; pending signals retained.')
-                      if ts(clock())<cl:
+                          events.append('Entry recheck unavailable; pending signals retained.')
+                      if not cl or ts(clock())<cl:
                           for s,q in later.items():
                               if abs(q['bp']/qs[s]['bp']-1)>.45:continue
                               qs[s]=q
