@@ -1,10 +1,10 @@
-# Alpha Paper · 2026-12-23
+# Alpha Paper · 2026-12-24
 
 Simulation only · delayed SIP · USD · no brokerage orders
 
-14475 active records · 3341 selected · 3153 aligned histories · 432 passed price and volume · 9 closing quotes checked
+14467 active records · 3341 selected · 3144 aligned histories · 418 passed price and volume · 11 closing quotes checked
 
-SPY since Dec 15 · +6.66% · price benchmark $10,666.16
+SPY since Dec 15 · +7.50% · price benchmark $10,750.25
 
 ## Swarm · $10,000.00
 Daily +0.00 · total +0.00 (+0.00%)
@@ -13,91 +13,90 @@ Cash 10000.00 · settled 10000.00 · cumulative costs 0.00 · drawdown 0.00% · 
 
 - No pending orders
 
-## Trader · $10,000.00
-Daily +0.00 · total +0.00 (+0.00%)
+## Trader · $10,027.33
+Daily +27.33 · total +27.33 (+0.27%)
 
-Cash 10000.00 · settled 10000.00 · cumulative costs 0.00 · drawdown 0.00% · worst 0.00%
+Cash 8042.71 · settled 8042.71 · cumulative costs 1.96 · drawdown 0.00% · worst 0.00%
 
-- Pending Buy AGLT for 2026-12-24 open, up to 137 shares, cap 2000.00, lead +167.58 pp
-- Pending Buy SMMT for 2026-12-24 open, up to 87 shares, cap 2000.00, lead +114.30 pp
-- Pending Buy QNT for 2026-12-24 open, up to 31 shares, cap 2000.00, lead +104.18 pp
+- Holding 31 QNT at 63.075, close 64.02, open P/L +27.33
+- Pending Buy AGLT for 2026-12-28 open, up to 111 shares, cap 2000.00, lead +171.91 pp
+- Pending Buy SMMT for 2026-12-28 open, up to 88 shares, cap 2000.00, lead +110.22 pp
 
 ## Checks
 
 - Trader AGLT expired, missing data or opening spread above 0.30%
-- Trader QNT expired, missing data or opening spread above 0.30%
 - Trader SMMT expired, missing data or opening spread above 0.30%
 - Swarm skipped SLGL, missing or wide closing quote
-- Swarm skipped JLHL, missing or wide closing quote
+- Swarm skipped SPWR, missing or wide closing quote
 - Swarm skipped CCTG, missing or wide closing quote
-- Swarm skipped IQMX, missing or wide closing quote
+- Swarm skipped JLHL, missing or wide closing quote
 - Swarm skipped CSBR, missing or wide closing quote
+- Swarm skipped IQMX, missing or wide closing quote
+- Swarm skipped SILC, missing or wide closing quote
 - Trader skipped SLGL, missing or wide closing quote
-- Trader skipped JLHL, missing or wide closing quote
+- Trader skipped SPWR, missing or wide closing quote
 - Trader skipped CCTG, missing or wide closing quote
-- Trader skipped IQMX, missing or wide closing quote
-- Trader skipped CSBR, missing or wide closing quote
+- Trader skipped JLHL, missing or wide closing quote
 
 ## Swarm review
 
 ### AGLT · declined
 
-- scanner · yes · The 5-day gain of 41.44% and average dollar volume of 62,390,825 indicate strong relative strength and turnover.
-- technical · yes · The current close of 14.54 is well above the 50-day moving average of 9.6027, indicating a strong trend extension.
+- scanner · yes · 5-day gain of 40.299% and average daily dollar volume of 72.7M indicate strong relative strength and liquidity
+- technical · yes · price at 17.86 is well above 50-day moving average of 9.7433, showing strong trend extension
 - fundamental · abstain · No quantified financial headline
-- news · abstain · No clear positive or negative catalyst is evident from the headlines  insider sale may be negative but no direct impact stated.
-- quant · yes · The 5-day return is very strong at 41.44% and the 20-day volatility is moderate at 9.616%, supporting a momentum entry.
-- skeptic · no · The large recent gain of 41.44% suggests potential for reversal risk, and insider selling may indicate caution.
-- risk · yes · Liquidity is high with average dollar volume over 62 million, volatility moderate at 9.616%, and spread low at 0.13736, indicating manageable risk.
+- news · no · insider sale suggests potential negative catalyst despite executive participation in CES panel
+- quant · yes · 5-day return of 40.299% is strong and 20-day volatility of 9.817% is moderate, supporting momentum entry
+- skeptic · no · insider selling raises risk of reversal despite strong momentum
+- risk · yes · high average dollar volume (72.7M) and moderate volatility (9.817%) with a narrow spread (0.28035) indicate acceptable liquidity and risk
 - fiscal.ai · Insider Sale of Agility Robotics, Inc. Stock
 - fiscal.ai · Agility Robotics Executives to Participate in CES 2027 Safety Panel
-- fiscal.ai · Agility Robotics Provides Business Update on Commercial Momentum and Digit 5 Development
 
 ### SMMT · declined
 
-- scanner · yes · Price above 50-day moving average (22.73   17.9277) and 5-day gain positive (0.531%) indicating relative strength.
-- technical · yes · Price is extended above the 50-day moving average, suggesting a continuing upward trend.
+- scanner · no · 5-day return is negative (-3.541%), indicating weak momentum and no strong relative strength.
+- technical · yes · Price is above 50-day moving average (22.61   18.0773), indicating trend extension.
 - fundamental · abstain · No quantified financial headline
-- news · abstain · Headline mentions partnership but no direct catalyst or impact on price provided.
-- quant · yes · Positive 5-day return (0.531%) with moderate 20-day volatility (20.776%) supports momentum entry.
-- skeptic · no · Moderate volatility (20.776%) and small recent gain (0.531%) suggest potential for reversal risk.
-- risk · yes · High average daily dollar volume (258,939,382) and tight bid-ask spread (0.08803) indicate good liquidity and manageable risk.
+- news · abstain · Headline mentions partnership but no clear catalyst or impact on price.
+- quant · no · Negative 5-day return (-3.541%) combined with moderate 20-day volatility (20.793%) suggests unfavorable risk-return.
+- skeptic · yes · Negative recent return and moderate volatility increase risk of reversal.
+- risk · yes · Liquidity is high (avg dollars 256,785,418), spread is low (0.22129), and volatility moderate (20.793%), acceptable risk profile.
 - fiscal.ai · AstraZeneca s Partnership with Summit Therapeutics Gains Strategic Importance Following Volrustomig Discontinuation
 
 ### QNT · declined
 
-- scanner · yes · The 5-day gain of 15.886% and turnover implied by average dollars 221,576,810 indicate strong relative strength and liquidity.
-- technical · yes · The price at 62.59 is well above the 50-day moving average of 41.5961, indicating a strong trend extension.
+- scanner · yes · Lead price 93.76 and turnover avg $222.99M indicate strong relative strength and liquidity.
+- technical · yes · Price 64.02 is well above 50-day MA 42.22, indicating strong trend extension.
 - fundamental · abstain · No quantified financial headline
-- news · abstain · Headlines mention CEO comments and quantum computing achievements but no direct catalyst for price movement.
-- quant · yes · 5-day return is strong at 15.886% and 20-day volatility is moderate at 8.201%, favorable for momentum.
-- skeptic · no · The large recent gain of 15.886% suggests potential for reversal risk.
-- risk · yes · Liquidity is high with average dollars traded over 221 million, spread is tight at 0.04794, and volatility moderate at 8.201%.
+- news · abstain · No direct catalyst or event impacting price provided, only CEO comment on cyber threats.
+- quant · yes · 5-day gain 9.924% is strong positive momentum with moderate 20-day volatility 8.177%.
+- skeptic · no · Strong recent gain near 10% over 5 days and extended price above MA50 suggests risk of reversal.
+- risk · yes · High average dollar volume and narrow spread 0.06252 with moderate volatility 8.177% indicate acceptable risk.
 - fiscal.ai · Quantinuum CEO Rajeeb Hazra Comments on Escalating Global Cyber Threat Environment
-- fiscal.ai · Moth Runs Quantum-Powered Go on Quantinuum s Helios Quantum Computer
 
 
 ## Price and volume leaders before spread checks
 
 Symbol | Lead vs SPY (pp) | Close | MA50
 ---|---:|---:|---:
-SLGL|+358.55|258.01|121.54
-JLHL|+177.45|12.08|6.66
-AGLT|+167.58|14.54|9.60
-CCTG|+155.67|11.99|8.16
-IQMX|+119.65|13.62|9.06
-CSBR|+119.27|9.96|5.28
-SMMT|+114.30|22.73|17.93
-QNT|+104.18|62.59|41.60
-SILC|+103.41|50.39|36.52
-FRVO|+86.08|17.64|11.29
-FEIM|+84.68|100.14|68.89
-SHAZ|+83.32|31.09|24.38
+SLGL|+341.71|254.98|125.25
+SPWR|+265.43|7.19|6.01
+CCTG|+196.47|11.99|8.26
+AGLT|+171.91|17.86|9.74
+JLHL|+145.20|12.30|6.82
+SMMT|+110.22|22.61|18.08
+CSBR|+104.98|9.83|5.38
+IQMX|+100.66|13.46|9.14
+SILC|+94.93|49.91|36.60
+QNT|+93.76|64.02|42.22
+SHAZ|+86.60|31.73|24.39
+LSCC|+85.46|185.40|124.38
 
 ## Daily equity and SPY price benchmark
 
 Date | Trader | Swarm | SPY on $10k
 ---|---:|---:|---:
+2026-12-24|10027.33|10000.0|10750.25
 2026-12-23|10000.0|10000.0|10666.16
 2026-12-22|10000.0|10000.0|10582.8
 2026-12-21|10000.0|10000.0|10623.18
@@ -110,7 +109,8 @@ Date | Trader | Swarm | SPY on $10k
 
 Day | Book | Side | Symbol | Qty | Open | Cost | Cash change
 ---|---|---|---|---:|---:|---:|---:
+2026-12-24|Trader|Buy|QNT|31|63.075|1.96|-1957.29
 
 Alpaca SIP daily bars and historical quotes. Price returns exclude dividends. Stops and targets use closing prices. Opening fills are estimates. The complete state is embedded below. Preserve this file and its history.
 
-<!-- ALPHA_STATE 942cb6b6857b58d012da170dd10ffd44c38f44abaefed45a2f6ac6d3e0eecf43:eyJhc29mIjoiMjAyNi0xMi0yMyIsImJhc2UiOjY4OC41NywiYm9va3MiOnsiU3dhcm0iOnsiY2FzaCI6MTAwMDAuMCwiZGFpbHkiOjAuMCwiZGQiOjAuMCwiZmVlcyI6MC4wLCJoZWxkIjp7fSwicGVhayI6MTAwMDAuMCwicGVuZGluZyI6e30sInVuc2V0dGxlZCI6W10sInZhbHVlIjoxMDAwMC4wLCJ3b3JzdCI6MC4wfSwiVHJhZGVyIjp7ImNhc2giOjEwMDAwLjAsImRhaWx5IjowLjAsImRkIjowLjAsImZlZXMiOjAuMCwiaGVsZCI6e30sInBlYWsiOjEwMDAwLjAsInBlbmRpbmciOnsiQUdMVCI6eyJhdCI6IjIwMjYtMTItMjRUMDA6MDk6NDYrMDA6MDAiLCJidWRnZXQiOjIwMDAuMCwiZHVlIjoiMjAyNi0xMi0yNCIsImxlYWQiOjE2Ny41ODAxMiwicXR5IjoxMzcsInF1b3RlIjp7ImFwIjoxNC41NywiYnAiOjE0LjU1LCJzcHJlYWQiOjAuMTM3MzYsInRpbWUiOiIyMDI2LTEyLTIzVDIwOjU5OjU5Ljk1MzEwMDc4NVoifSwic2lkZSI6IkJ1eSJ9LCJRTlQiOnsiYXQiOiIyMDI2LTEyLTI0VDAwOjA5OjQ2KzAwOjAwIiwiYnVkZ2V0IjoyMDAwLjAsImR1ZSI6IjIwMjYtMTItMjQiLCJsZWFkIjoxMDQuMTg0NjQsInF0eSI6MzEsInF1b3RlIjp7ImFwIjo2Mi41OSwiYnAiOjYyLjU2LCJzcHJlYWQiOjAuMDQ3OTQsInRpbWUiOiIyMDI2LTEyLTIzVDIwOjU5OjU5LjUzNzU0ODc0M1oifSwic2lkZSI6IkJ1eSJ9LCJTTU1UIjp7ImF0IjoiMjAyNi0xMi0yNFQwMDowOTo0NiswMDowMCIsImJ1ZGdldCI6MjAwMC4wLCJkdWUiOiIyMDI2LTEyLTI0IiwibGVhZCI6MTE0LjI5NzUsInF0eSI6ODcsInF1b3RlIjp7ImFwIjoyMi43MywiYnAiOjIyLjcxLCJzcHJlYWQiOjAuMDg4MDMsInRpbWUiOiIyMDI2LTEyLTIzVDIwOjU5OjU5Ljk1MTg1MTMyMloifSwic2lkZSI6IkJ1eSJ9fSwidW5zZXR0bGVkIjpbXSwidmFsdWUiOjEwMDAwLjAsIndvcnN0IjowLjB9fSwiaGlzdG9yeSI6W1siMjAyNi0xMi0xNSIsMTAwMDAsMTAwMDAsMTAwMDAuMF0sWyIyMDI2LTEyLTE2IiwxMDAwMC4wLDEwMDAwLjAsMTAxMTAuMDhdLFsiMjAyNi0xMi0xNyIsMTAwMDAuMCwxMDAwMC4wLDEwNDQzLjk2XSxbIjIwMjYtMTItMTgiLDEwMDAwLjAsMTAwMDAuMCwxMDU2My43OF0sWyIyMDI2LTEyLTIxIiwxMDAwMC4wLDEwMDAwLjAsMTA2MjMuMThdLFsiMjAyNi0xMi0yMiIsMTAwMDAuMCwxMDAwMC4wLDEwNTgyLjhdLFsiMjAyNi0xMi0yMyIsMTAwMDAuMCwxMDAwMC4wLDEwNjY2LjE2XV0sIm1hcmtzIjp7IkFHTFQiOjE0LjU0LCJRTlQiOjYyLjU5LCJTTU1UIjoyMi43M30sInJldmlld3MiOlt7Im1ldHJpY3MiOnsiYXZnX2RvbGxhcnMiOjYyMzkwODI1LCJjbG9zZSI6MTQuNTQsImdhaW41X3BjdCI6NDEuNDQsImxlYWRfcHAiOjE2Ny41ODAxMiwibWE1MCI6OS42MDI3LCJxdW90ZSI6eyJhcCI6MTQuNTcsImJwIjoxNC41NSwic3ByZWFkIjowLjEzNzM2LCJ0aW1lIjoiMjAyNi0xMi0yM1QyMDo1OTo1OS45NTMxMDA3ODVaIn0sInZvbDIwX3BjdCI6OS42MTZ9LCJuZXdzIjpbeyJzb3VyY2UiOiJmaXNjYWwuYWkiLCJ0aW1lIjoiMjAyNi0xMi0yM1QxNDowMzozOVoiLCJ0aXRsZSI6Ikluc2lkZXIgU2FsZSBvZiBBZ2lsaXR5IFJvYm90aWNzLCBJbmMuIFN0b2NrIn0seyJzb3VyY2UiOiJmaXNjYWwuYWkiLCJ0aW1lIjoiMjAyNi0xMi0xOVQxNDowMzo0OVoiLCJ0aXRsZSI6IkFnaWxpdHkgUm9ib3RpY3MgRXhlY3V0aXZlcyB0byBQYXJ0aWNpcGF0ZSBpbiBDRVMgMjAyNyBTYWZldHkgUGFuZWwifSx7InNvdXJjZSI6ImZpc2NhbC5haSIsInRpbWUiOiIyMDI2LTEyLTE3VDE0OjAzOjMxWiIsInRpdGxlIjoiQWdpbGl0eSBSb2JvdGljcyBQcm92aWRlcyBCdXNpbmVzcyBVcGRhdGUgb24gQ29tbWVyY2lhbCBNb21lbnR1bSBhbmQgRGlnaXQgNSBEZXZlbG9wbWVudCJ9XSwic3ltYm9sIjoiQUdMVCIsInZvdGVzIjp7ImZ1bmRhbWVudGFsIjpbImFic3RhaW4iLCJObyBxdWFudGlmaWVkIGZpbmFuY2lhbCBoZWFkbGluZSJdLCJuZXdzIjpbImFic3RhaW4iLCJObyBjbGVhciBwb3NpdGl2ZSBvciBuZWdhdGl2ZSBjYXRhbHlzdCBpcyBldmlkZW50IGZyb20gdGhlIGhlYWRsaW5lczsgaW5zaWRlciBzYWxlIG1heSBiZSBuZWdhdGl2ZSBidXQgbm8gZGlyZWN0IGltcGFjdCBzdGF0ZWQuIl0sInF1YW50IjpbInllcyIsIlRoZSA1LWRheSByZXR1cm4gaXMgdmVyeSBzdHJvbmcgYXQgNDEuNDQlIGFuZCB0aGUgMjAtZGF5IHZvbGF0aWxpdHkgaXMgbW9kZXJhdGUgYXQgOS42MTYlLCBzdXBwb3J0aW5nIGEgbW9tZW50dW0gZW50cnkuIl0sInJpc2siOlsieWVzIiwiTGlxdWlkaXR5IGlzIGhpZ2ggd2l0aCBhdmVyYWdlIGRvbGxhciB2b2x1bWUgb3ZlciA2MiBtaWxsaW9uLCB2b2xhdGlsaXR5IG1vZGVyYXRlIGF0IDkuNjE2JSwgYW5kIHNwcmVhZCBsb3cgYXQgMC4xMzczNiwgaW5kaWNhdGluZyBtYW5hZ2VhYmxlIHJpc2suIl0sInNjYW5uZXIiOlsieWVzIiwiVGhlIDUtZGF5IGdhaW4gb2YgNDEuNDQlIGFuZCBhdmVyYWdlIGRvbGxhciB2b2x1bWUgb2YgNjIsMzkwLDgyNSBpbmRpY2F0ZSBzdHJvbmcgcmVsYXRpdmUgc3RyZW5ndGggYW5kIHR1cm5vdmVyLiJdLCJza2VwdGljIjpbIm5vIiwiVGhlIGxhcmdlIHJlY2VudCBnYWluIG9mIDQxLjQ0JSBzdWdnZXN0cyBwb3RlbnRpYWwgZm9yIHJldmVyc2FsIHJpc2ssIGFuZCBpbnNpZGVyIHNlbGxpbmcgbWF5IGluZGljYXRlIGNhdXRpb24uIl0sInRlY2huaWNhbCI6WyJ5ZXMiLCJUaGUgY3VycmVudCBjbG9zZSBvZiAxNC41NCBpcyB3ZWxsIGFib3ZlIHRoZSA1MC1kYXkgbW92aW5nIGF2ZXJhZ2Ugb2YgOS42MDI3LCBpbmRpY2F0aW5nIGEgc3Ryb25nIHRyZW5kIGV4dGVuc2lvbi4iXX19LHsibWV0cmljcyI6eyJhdmdfZG9sbGFycyI6MjU4OTM5MzgyLCJjbG9zZSI6MjIuNzMsImdhaW41X3BjdCI6MC41MzEsImxlYWRfcHAiOjExNC4yOTc1LCJtYTUwIjoxNy45Mjc3LCJxdW90ZSI6eyJhcCI6MjIuNzMsImJwIjoyMi43MSwic3ByZWFkIjowLjA4ODAzLCJ0aW1lIjoiMjAyNi0xMi0yM1QyMDo1OTo1OS45NTE4NTEzMjJaIn0sInZvbDIwX3BjdCI6MjAuNzc2fSwibmV3cyI6W3sic291cmNlIjoiZmlzY2FsLmFpIiwidGltZSI6IjIwMjYtMTItMjJUMTk6MDE6NDZaIiwidGl0bGUiOiJBc3RyYVplbmVjYSdzIFBhcnRuZXJzaGlwIHdpdGggU3VtbWl0IFRoZXJhcGV1dGljcyBHYWlucyBTdHJhdGVnaWMgSW1wb3J0YW5jZSBGb2xsb3dpbmcgVm9scnVzdG9taWcgRGlzY29udGludWF0aW9uIn1dLCJzeW1ib2wiOiJTTU1UIiwidm90ZXMiOnsiZnVuZGFtZW50YWwiOlsiYWJzdGFpbiIsIk5vIHF1YW50aWZpZWQgZmluYW5jaWFsIGhlYWRsaW5lIl0sIm5ld3MiOlsiYWJzdGFpbiIsIkhlYWRsaW5lIG1lbnRpb25zIHBhcnRuZXJzaGlwIGJ1dCBubyBkaXJlY3QgY2F0YWx5c3Qgb3IgaW1wYWN0IG9uIHByaWNlIHByb3ZpZGVkLiJdLCJxdWFudCI6WyJ5ZXMiLCJQb3NpdGl2ZSA1LWRheSByZXR1cm4gKDAuNTMxJSkgd2l0aCBtb2RlcmF0ZSAyMC1kYXkgdm9sYXRpbGl0eSAoMjAuNzc2JSkgc3VwcG9ydHMgbW9tZW50dW0gZW50cnkuIl0sInJpc2siOlsieWVzIiwiSGlnaCBhdmVyYWdlIGRhaWx5IGRvbGxhciB2b2x1bWUgKDI1OCw5MzksMzgyKSBhbmQgdGlnaHQgYmlkLWFzayBzcHJlYWQgKDAuMDg4MDMpIGluZGljYXRlIGdvb2QgbGlxdWlkaXR5IGFuZCBtYW5hZ2VhYmxlIHJpc2suIl0sInNjYW5uZXIiOlsieWVzIiwiUHJpY2UgYWJvdmUgNTAtZGF5IG1vdmluZyBhdmVyYWdlICgyMi43MyA+IDE3LjkyNzcpIGFuZCA1LWRheSBnYWluIHBvc2l0aXZlICgwLjUzMSUpIGluZGljYXRpbmcgcmVsYXRpdmUgc3RyZW5ndGguIl0sInNrZXB0aWMiOlsibm8iLCJNb2RlcmF0ZSB2b2xhdGlsaXR5ICgyMC43NzYlKSBhbmQgc21hbGwgcmVjZW50IGdhaW4gKDAuNTMxJSkgc3VnZ2VzdCBwb3RlbnRpYWwgZm9yIHJldmVyc2FsIHJpc2suIl0sInRlY2huaWNhbCI6WyJ5ZXMiLCJQcmljZSBpcyBleHRlbmRlZCBhYm92ZSB0aGUgNTAtZGF5IG1vdmluZyBhdmVyYWdlLCBzdWdnZXN0aW5nIGEgY29udGludWluZyB1cHdhcmQgdHJlbmQuIl19fSx7Im1ldHJpY3MiOnsiYXZnX2RvbGxhcnMiOjIyMTU3NjgxMCwiY2xvc2UiOjYyLjU5LCJnYWluNV9wY3QiOjE1Ljg4NiwibGVhZF9wcCI6MTA0LjE4NDY0LCJtYTUwIjo0MS41OTYxLCJxdW90ZSI6eyJhcCI6NjIuNTksImJwIjo2Mi41Niwic3ByZWFkIjowLjA0Nzk0LCJ0aW1lIjoiMjAyNi0xMi0yM1QyMDo1OTo1OS41Mzc1NDg3NDNaIn0sInZvbDIwX3BjdCI6OC4yMDF9LCJuZXdzIjpbeyJzb3VyY2UiOiJmaXNjYWwuYWkiLCJ0aW1lIjoiMjAyNi0xMi0yMFQwMjowMTo1MVoiLCJ0aXRsZSI6IlF1YW50aW51dW0gQ0VPIFJhamVlYiBIYXpyYSBDb21tZW50cyBvbiBFc2NhbGF0aW5nIEdsb2JhbCBDeWJlciBUaHJlYXQgRW52aXJvbm1lbnQifSx7InNvdXJjZSI6ImZpc2NhbC5haSIsInRpbWUiOiIyMDI2LTEyLTE3VDEyOjMxOjUwWiIsInRpdGxlIjoiTW90aCBSdW5zIFF1YW50dW0tUG93ZXJlZCBHbyBvbiBRdWFudGludXVtJ3MgSGVsaW9zIFF1YW50dW0gQ29tcHV0ZXIifV0sInN5bWJvbCI6IlFOVCIsInZvdGVzIjp7ImZ1bmRhbWVudGFsIjpbImFic3RhaW4iLCJObyBxdWFudGlmaWVkIGZpbmFuY2lhbCBoZWFkbGluZSJdLCJuZXdzIjpbImFic3RhaW4iLCJIZWFkbGluZXMgbWVudGlvbiBDRU8gY29tbWVudHMgYW5kIHF1YW50dW0gY29tcHV0aW5nIGFjaGlldmVtZW50cyBidXQgbm8gZGlyZWN0IGNhdGFseXN0IGZvciBwcmljZSBtb3ZlbWVudC4iXSwicXVhbnQiOlsieWVzIiwiNS1kYXkgcmV0dXJuIGlzIHN0cm9uZyBhdCAxNS44ODYlIGFuZCAyMC1kYXkgdm9sYXRpbGl0eSBpcyBtb2RlcmF0ZSBhdCA4LjIwMSUsIGZhdm9yYWJsZSBmb3IgbW9tZW50dW0uIl0sInJpc2siOlsieWVzIiwiTGlxdWlkaXR5IGlzIGhpZ2ggd2l0aCBhdmVyYWdlIGRvbGxhcnMgdHJhZGVkIG92ZXIgMjIxIG1pbGxpb24sIHNwcmVhZCBpcyB0aWdodCBhdCAwLjA0Nzk0LCBhbmQgdm9sYXRpbGl0eSBtb2RlcmF0ZSBhdCA4LjIwMSUuIl0sInNjYW5uZXIiOlsieWVzIiwiVGhlIDUtZGF5IGdhaW4gb2YgMTUuODg2JSBhbmQgdHVybm92ZXIgaW1wbGllZCBieSBhdmVyYWdlIGRvbGxhcnMgMjIxLDU3Niw4MTAgaW5kaWNhdGUgc3Ryb25nIHJlbGF0aXZlIHN0cmVuZ3RoIGFuZCBsaXF1aWRpdHkuIl0sInNrZXB0aWMiOlsibm8iLCJUaGUgbGFyZ2UgcmVjZW50IGdhaW4gb2YgMTUuODg2JSBzdWdnZXN0cyBwb3RlbnRpYWwgZm9yIHJldmVyc2FsIHJpc2suIl0sInRlY2huaWNhbCI6WyJ5ZXMiLCJUaGUgcHJpY2UgYXQgNjIuNTkgaXMgd2VsbCBhYm92ZSB0aGUgNTAtZGF5IG1vdmluZyBhdmVyYWdlIG9mIDQxLjU5NjEsIGluZGljYXRpbmcgYSBzdHJvbmcgdHJlbmQgZXh0ZW5zaW9uLiJdfX1dLCJ0cmFkZXMiOltdLCJ2ZXJzaW9uIjoxfQ== -->
+<!-- ALPHA_STATE addd25f3df14e71b98880add52d898b30b16168199a20e3fe21c4d9619476dc5:eyJhc29mIjoiMjAyNi0xMi0yNCIsImJhc2UiOjY4OC41NywiYm9va3MiOnsiU3dhcm0iOnsiY2FzaCI6MTAwMDAuMCwiZGFpbHkiOjAuMCwiZGQiOjAuMCwiZmVlcyI6MC4wLCJoZWxkIjp7fSwicGVhayI6MTAwMDAuMCwicGVuZGluZyI6e30sInVuc2V0dGxlZCI6W10sInZhbHVlIjoxMDAwMC4wLCJ3b3JzdCI6MC4wfSwiVHJhZGVyIjp7ImNhc2giOjgwNDIuNzEsImRhaWx5IjoyNy4zMywiZGQiOjAuMCwiZmVlcyI6MS45NiwiaGVsZCI6eyJRTlQiOnsiYmFzaXMiOjE5NTcuMjksImVudHJ5Ijo2My4wNzUsImxhc3QiOjY0LjAyLCJzaGFyZXMiOjMxfX0sInBlYWsiOjEwMDI3LjMzLCJwZW5kaW5nIjp7IkFHTFQiOnsiYXQiOiIyMDI2LTEyLTI1VDAwOjEwOjM4KzAwOjAwIiwiYnVkZ2V0IjoyMDAwLjAsImR1ZSI6IjIwMjYtMTItMjgiLCJsZWFkIjoxNzEuOTA5NSwicXR5IjoxMTEsInF1b3RlIjp7ImFwIjoxNy44NiwiYnAiOjE3LjgxLCJzcHJlYWQiOjAuMjgwMzUsInRpbWUiOiIyMDI2LTEyLTI0VDE3OjU5OjU5LjM0ODk3MTEyWiJ9LCJzaWRlIjoiQnV5In0sIlNNTVQiOnsiYXQiOiIyMDI2LTEyLTI1VDAwOjEwOjM4KzAwOjAwIiwiYnVkZ2V0IjoyMDAwLjAsImR1ZSI6IjIwMjYtMTItMjgiLCJsZWFkIjoxMTAuMjIwMiwicXR5Ijo4OCwicXVvdGUiOnsiYXAiOjIyLjYyLCJicCI6MjIuNTcsInNwcmVhZCI6MC4yMjEyOSwidGltZSI6IjIwMjYtMTItMjRUMTc6NTk6NTkuNTQ0MTM0NTk0WiJ9LCJzaWRlIjoiQnV5In19LCJ1bnNldHRsZWQiOltdLCJ2YWx1ZSI6MTAwMjcuMzMsIndvcnN0IjowLjB9fSwiaGlzdG9yeSI6W1siMjAyNi0xMi0xNSIsMTAwMDAsMTAwMDAsMTAwMDAuMF0sWyIyMDI2LTEyLTE2IiwxMDAwMC4wLDEwMDAwLjAsMTAxMTAuMDhdLFsiMjAyNi0xMi0xNyIsMTAwMDAuMCwxMDAwMC4wLDEwNDQzLjk2XSxbIjIwMjYtMTItMTgiLDEwMDAwLjAsMTAwMDAuMCwxMDU2My43OF0sWyIyMDI2LTEyLTIxIiwxMDAwMC4wLDEwMDAwLjAsMTA2MjMuMThdLFsiMjAyNi0xMi0yMiIsMTAwMDAuMCwxMDAwMC4wLDEwNTgyLjhdLFsiMjAyNi0xMi0yMyIsMTAwMDAuMCwxMDAwMC4wLDEwNjY2LjE2XSxbIjIwMjYtMTItMjQiLDEwMDI3LjMzLDEwMDAwLjAsMTA3NTAuMjVdXSwibWFya3MiOnsiQUdMVCI6MTcuODYsIlFOVCI6NjQuMDIsIlNNTVQiOjIyLjYxfSwicmV2aWV3cyI6W3sibWV0cmljcyI6eyJhdmdfZG9sbGFycyI6NzI3MDAyMjIsImNsb3NlIjoxNy44NiwiZ2FpbjVfcGN0Ijo0MC4yOTksImxlYWRfcHAiOjE3MS45MDk1LCJtYTUwIjo5Ljc0MzMsInF1b3RlIjp7ImFwIjoxNy44NiwiYnAiOjE3LjgxLCJzcHJlYWQiOjAuMjgwMzUsInRpbWUiOiIyMDI2LTEyLTI0VDE3OjU5OjU5LjM0ODk3MTEyWiJ9LCJ2b2wyMF9wY3QiOjkuODE3fSwibmV3cyI6W3sic291cmNlIjoiZmlzY2FsLmFpIiwidGltZSI6IjIwMjYtMTItMjNUMTQ6MDM6MzlaIiwidGl0bGUiOiJJbnNpZGVyIFNhbGUgb2YgQWdpbGl0eSBSb2JvdGljcywgSW5jLiBTdG9jayJ9LHsic291cmNlIjoiZmlzY2FsLmFpIiwidGltZSI6IjIwMjYtMTItMTlUMTQ6MDM6NDlaIiwidGl0bGUiOiJBZ2lsaXR5IFJvYm90aWNzIEV4ZWN1dGl2ZXMgdG8gUGFydGljaXBhdGUgaW4gQ0VTIDIwMjcgU2FmZXR5IFBhbmVsIn1dLCJzeW1ib2wiOiJBR0xUIiwidm90ZXMiOnsiZnVuZGFtZW50YWwiOlsiYWJzdGFpbiIsIk5vIHF1YW50aWZpZWQgZmluYW5jaWFsIGhlYWRsaW5lIl0sIm5ld3MiOlsibm8iLCJpbnNpZGVyIHNhbGUgc3VnZ2VzdHMgcG90ZW50aWFsIG5lZ2F0aXZlIGNhdGFseXN0IGRlc3BpdGUgZXhlY3V0aXZlIHBhcnRpY2lwYXRpb24gaW4gQ0VTIHBhbmVsIl0sInF1YW50IjpbInllcyIsIjUtZGF5IHJldHVybiBvZiA0MC4yOTklIGlzIHN0cm9uZyBhbmQgMjAtZGF5IHZvbGF0aWxpdHkgb2YgOS44MTclIGlzIG1vZGVyYXRlLCBzdXBwb3J0aW5nIG1vbWVudHVtIGVudHJ5Il0sInJpc2siOlsieWVzIiwiaGlnaCBhdmVyYWdlIGRvbGxhciB2b2x1bWUgKDcyLjdNKSBhbmQgbW9kZXJhdGUgdm9sYXRpbGl0eSAoOS44MTclKSB3aXRoIGEgbmFycm93IHNwcmVhZCAoMC4yODAzNSkgaW5kaWNhdGUgYWNjZXB0YWJsZSBsaXF1aWRpdHkgYW5kIHJpc2siXSwic2Nhbm5lciI6WyJ5ZXMiLCI1LWRheSBnYWluIG9mIDQwLjI5OSUgYW5kIGF2ZXJhZ2UgZGFpbHkgZG9sbGFyIHZvbHVtZSBvZiA3Mi43TSBpbmRpY2F0ZSBzdHJvbmcgcmVsYXRpdmUgc3RyZW5ndGggYW5kIGxpcXVpZGl0eSJdLCJza2VwdGljIjpbIm5vIiwiaW5zaWRlciBzZWxsaW5nIHJhaXNlcyByaXNrIG9mIHJldmVyc2FsIGRlc3BpdGUgc3Ryb25nIG1vbWVudHVtIl0sInRlY2huaWNhbCI6WyJ5ZXMiLCJwcmljZSBhdCAxNy44NiBpcyB3ZWxsIGFib3ZlIDUwLWRheSBtb3ZpbmcgYXZlcmFnZSBvZiA5Ljc0MzMsIHNob3dpbmcgc3Ryb25nIHRyZW5kIGV4dGVuc2lvbiJdfX0seyJtZXRyaWNzIjp7ImF2Z19kb2xsYXJzIjoyNTY3ODU0MTgsImNsb3NlIjoyMi42MSwiZ2FpbjVfcGN0IjotMy41NDEsImxlYWRfcHAiOjExMC4yMjAyLCJtYTUwIjoxOC4wNzczLCJxdW90ZSI6eyJhcCI6MjIuNjIsImJwIjoyMi41Nywic3ByZWFkIjowLjIyMTI5LCJ0aW1lIjoiMjAyNi0xMi0yNFQxNzo1OTo1OS41NDQxMzQ1OTRaIn0sInZvbDIwX3BjdCI6MjAuNzkzfSwibmV3cyI6W3sic291cmNlIjoiZmlzY2FsLmFpIiwidGltZSI6IjIwMjYtMTItMjJUMTk6MDE6NDZaIiwidGl0bGUiOiJBc3RyYVplbmVjYSdzIFBhcnRuZXJzaGlwIHdpdGggU3VtbWl0IFRoZXJhcGV1dGljcyBHYWlucyBTdHJhdGVnaWMgSW1wb3J0YW5jZSBGb2xsb3dpbmcgVm9scnVzdG9taWcgRGlzY29udGludWF0aW9uIn1dLCJzeW1ib2wiOiJTTU1UIiwidm90ZXMiOnsiZnVuZGFtZW50YWwiOlsiYWJzdGFpbiIsIk5vIHF1YW50aWZpZWQgZmluYW5jaWFsIGhlYWRsaW5lIl0sIm5ld3MiOlsiYWJzdGFpbiIsIkhlYWRsaW5lIG1lbnRpb25zIHBhcnRuZXJzaGlwIGJ1dCBubyBjbGVhciBjYXRhbHlzdCBvciBpbXBhY3Qgb24gcHJpY2UuIl0sInF1YW50IjpbIm5vIiwiTmVnYXRpdmUgNS1kYXkgcmV0dXJuICgtMy41NDElKSBjb21iaW5lZCB3aXRoIG1vZGVyYXRlIDIwLWRheSB2b2xhdGlsaXR5ICgyMC43OTMlKSBzdWdnZXN0cyB1bmZhdm9yYWJsZSByaXNrLXJldHVybi4iXSwicmlzayI6WyJ5ZXMiLCJMaXF1aWRpdHkgaXMgaGlnaCAoYXZnIGRvbGxhcnMgMjU2LDc4NSw0MTgpLCBzcHJlYWQgaXMgbG93ICgwLjIyMTI5KSwgYW5kIHZvbGF0aWxpdHkgbW9kZXJhdGUgKDIwLjc5MyUpLCBhY2NlcHRhYmxlIHJpc2sgcHJvZmlsZS4iXSwic2Nhbm5lciI6WyJubyIsIjUtZGF5IHJldHVybiBpcyBuZWdhdGl2ZSAoLTMuNTQxJSksIGluZGljYXRpbmcgd2VhayBtb21lbnR1bSBhbmQgbm8gc3Ryb25nIHJlbGF0aXZlIHN0cmVuZ3RoLiJdLCJza2VwdGljIjpbInllcyIsIk5lZ2F0aXZlIHJlY2VudCByZXR1cm4gYW5kIG1vZGVyYXRlIHZvbGF0aWxpdHkgaW5jcmVhc2UgcmlzayBvZiByZXZlcnNhbC4iXSwidGVjaG5pY2FsIjpbInllcyIsIlByaWNlIGlzIGFib3ZlIDUwLWRheSBtb3ZpbmcgYXZlcmFnZSAoMjIuNjEgPiAxOC4wNzczKSwgaW5kaWNhdGluZyB0cmVuZCBleHRlbnNpb24uIl19fSx7Im1ldHJpY3MiOnsiYXZnX2RvbGxhcnMiOjIyMjk4NjY3MSwiY2xvc2UiOjY0LjAyLCJnYWluNV9wY3QiOjkuOTI0LCJsZWFkX3BwIjo5My43NjIxNCwibWE1MCI6NDIuMjE1OSwicXVvdGUiOnsiYXAiOjY0LCJicCI6NjMuOTYsInNwcmVhZCI6MC4wNjI1MiwidGltZSI6IjIwMjYtMTItMjRUMTc6NTk6NTkuOTk3ODM4Nzc0WiJ9LCJ2b2wyMF9wY3QiOjguMTc3fSwibmV3cyI6W3sic291cmNlIjoiZmlzY2FsLmFpIiwidGltZSI6IjIwMjYtMTItMjBUMDI6MDE6NTFaIiwidGl0bGUiOiJRdWFudGludXVtIENFTyBSYWplZWIgSGF6cmEgQ29tbWVudHMgb24gRXNjYWxhdGluZyBHbG9iYWwgQ3liZXIgVGhyZWF0IEVudmlyb25tZW50In1dLCJzeW1ib2wiOiJRTlQiLCJ2b3RlcyI6eyJmdW5kYW1lbnRhbCI6WyJhYnN0YWluIiwiTm8gcXVhbnRpZmllZCBmaW5hbmNpYWwgaGVhZGxpbmUiXSwibmV3cyI6WyJhYnN0YWluIiwiTm8gZGlyZWN0IGNhdGFseXN0IG9yIGV2ZW50IGltcGFjdGluZyBwcmljZSBwcm92aWRlZCwgb25seSBDRU8gY29tbWVudCBvbiBjeWJlciB0aHJlYXRzLiJdLCJxdWFudCI6WyJ5ZXMiLCI1LWRheSBnYWluIDkuOTI0JSBpcyBzdHJvbmcgcG9zaXRpdmUgbW9tZW50dW0gd2l0aCBtb2RlcmF0ZSAyMC1kYXkgdm9sYXRpbGl0eSA4LjE3NyUuIl0sInJpc2siOlsieWVzIiwiSGlnaCBhdmVyYWdlIGRvbGxhciB2b2x1bWUgYW5kIG5hcnJvdyBzcHJlYWQgMC4wNjI1MiB3aXRoIG1vZGVyYXRlIHZvbGF0aWxpdHkgOC4xNzclIGluZGljYXRlIGFjY2VwdGFibGUgcmlzay4iXSwic2Nhbm5lciI6WyJ5ZXMiLCJMZWFkIHByaWNlIDkzLjc2IGFuZCB0dXJub3ZlciBhdmcgJDIyMi45OU0gaW5kaWNhdGUgc3Ryb25nIHJlbGF0aXZlIHN0cmVuZ3RoIGFuZCBsaXF1aWRpdHkuIl0sInNrZXB0aWMiOlsibm8iLCJTdHJvbmcgcmVjZW50IGdhaW4gbmVhciAxMCUgb3ZlciA1IGRheXMgYW5kIGV4dGVuZGVkIHByaWNlIGFib3ZlIE1BNTAgc3VnZ2VzdHMgcmlzayBvZiByZXZlcnNhbC4iXSwidGVjaG5pY2FsIjpbInllcyIsIlByaWNlIDY0LjAyIGlzIHdlbGwgYWJvdmUgNTAtZGF5IE1BIDQyLjIyLCBpbmRpY2F0aW5nIHN0cm9uZyB0cmVuZCBleHRlbnNpb24uIl19fV0sInRyYWRlcyI6W3siYm9vayI6IlRyYWRlciIsImNoYW5nZSI6LTE5NTcuMjksImNvc3QiOjEuOTYsImRheSI6IjIwMjYtMTItMjQiLCJwcmljZSI6NjMuMDc1LCJxdW90ZSI6eyJhcCI6NjIuNywiYnAiOjYyLjY1LCJzcHJlYWQiOjAuMDc5NzgsInRpbWUiOiIyMDI2LTEyLTI0VDE0OjMwOjAwLjQ4NTI3MzAzNloifSwic2hhcmVzIjozMSwic2lkZSI6IkJ1eSIsInNpZ25hbCI6eyJhdCI6IjIwMjYtMTItMjRUMDA6MDk6NDYrMDA6MDAiLCJidWRnZXQiOjIwMDAuMCwiZHVlIjoiMjAyNi0xMi0yNCIsImxlYWQiOjEwNC4xODQ2NCwicXR5IjozMSwicXVvdGUiOnsiYXAiOjYyLjU5LCJicCI6NjIuNTYsInNwcmVhZCI6MC4wNDc5NCwidGltZSI6IjIwMjYtMTItMjNUMjA6NTk6NTkuNTM3NTQ4NzQzWiJ9LCJzaWRlIjoiQnV5In0sInN5bWJvbCI6IlFOVCJ9XSwidmVyc2lvbiI6MX0= -->
