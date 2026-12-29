@@ -1,6 +1,6 @@
 # Alpha · Crypto · five-minute paper simulation
 
-2026-12-29T09:56:59.815735+00:00 · USD · separate from the daily comparison · no brokerage orders
+2026-12-29T10:46:07.786974+00:00 · USD · separate from the daily comparison · no brokerage orders
 
 33 eligible · 33 checked · 33 fresh quotes · 0 momentum · 0 breakouts
 
@@ -28,7 +28,7 @@ Cash $10000.00 · settled $10000.00 · fees $0.00 · worst drawdown 0.00%
 
 Start 2026-12-23T01:42:02.132785+00:00 at BTC/USD bid 47111.725. Target through March 16, 2027: strictly positive excess return after modeled costs. Price returns only.
 
-Last matched scan 2026-12-29T09:56:59.815717+00:00 · V2 +0.000% · BTC/USD +3.253% · excess -3.253 pp · BTC/USD worst sampled drawdown -4.88%
+Last matched scan 2026-12-29T10:46:07.786959+00:00 · V2 +0.000% · BTC/USD +2.447% · excess -2.447 pp · BTC/USD worst sampled drawdown -4.88%
 
 ## Swarm reviews today
 
@@ -40,8 +40,8 @@ Date | Book | Side | Symbol | Units | Price | Cost | Cash change
 
 ## Diagnostics
 
-- Crypto V2: 33 complete 24h series, 0 signals, BTC 24h +0.96%
+- Crypto V2: 33 complete 24h series, 0 signals, BTC 24h -0.06%
 
 Alpaca US crypto or IEX shares with prior SIP daily bars. Fresh quotes only. Signals can expire. Stops are checked at scans and can gap. No dividend credit. Full state embedded below.
 
-<!-- FAST2 512afe0998f48228229c1566ddcc270e676370575edf20bf59c9021105062c67:eNq9VtFSWzcQ/Zf7WqHuSlpJ6zcIJGGSAmMMJe3kwYWbQHEwY5tkmAz/3rP3XhsnbaedPnSGQesrrXZ19uyRvjbT5fxDM2oChbzDYSdo45rfpsu2Gd09zGaw5/PbZTP62oxvlrc2Xk6X182Iicg1H9oWczCu29kVJp9cc99Ob9fT9+3d1c3dx37i4W7ZrlazFut+fe+az9PZQ9sv9Fj6Zb5YrrAVFp5+mS4+fRupWzIE838Trpv4lxG/Cekt6GQxvWoX/3fU8/BdxH+A9D/GesLSy+v2siuk2fObu2a0Wjy0rrma3sweLYu9yYsfz073sZNQCtXXKi4p1+CDOBGKyXNQdswBZHHRxxBcqpqLl5LfPw1b3baP23SqkxBHovj7gWhEBHZ9mC8+TZFWwBlvlqv54rHP/nr+sHj2RhQlI6N97jJEhN9h301n/fpZayVb9j8+TRfr090/zIy+X5vd3fOD4UjKPlFUp9lriuJUfYg5icsssFLimlUJ/7DX7v7u4EY4cogkzoxEpRtF1AVJxTOlgslSNNRkfuO9jR+paCrmQFpzCd0WxJSDY/WpaMJXFgmaQjDf892LNfxeUmZ24nOgIjbmAr8ayMeYEBqJEjKG297u5DlkDim4fiyqnRVFcxYUi0rUWjOOqlmDZPN98Xrw5Uo+OUDgK04Ho/hY4YZS+5QTPuI/52jg7B0fvVm7+Zqk3aHsYNXBUB4+VV8k16Q4S8WOuZjzhmOpclEQx0hWayg+WVmShhR9YXVM4B/7UvAjSi1iIL0Yn28VpmrpUI2BY+6tnJyCjkpZlIFZTsTw2z9+dfAMU8o1JkMH1cuDUUOMTiV5iqQaQwXCFDvXZ4AFZKhWUgEWNgCXyiATzlozPDkSBTW3g8kGW4nBi4EpJXiuZlRBrjDQQeztpwphcyvoy8O3m3iAvCMrLBCsdgbqV62egAVtCsciiQybV+MtJnDkaBnCSMMoKGxAhUvGCUGeAjIEY+3rdydrcNDKFU2SK5okAdyMLikRGWSwvYI/NTGBPMHo83b/eBMw2GdnI+TARmwtxYFDoH+UAj5ywWHN7XDDHxS9UEVepiBWwgLKFBAR3sCYhRVSU2rXXG+fqQPkC0UX1Rt7rMMIVWBAODC+FJIcDZXjo60sOSXteGKqZbAgQkQ07AAKUqwFiSIT+J3sXrwa/Ix9noEGdoYEQgxi5uKDuhQpokeBdY4gKlmaJwcbNFEk6XsBVl5bfZ8A6QwSEeRVAHnsXI+fS0/Ql65wEBuQTjozx0zW4Ar1YNA7ZQnQGbiOD472D8Ybby1VBULjySgpZnBCYdRntGQOBdXVTF1Lnr4+3NskTGmdJuoyWDw0NGjmISZIWSsOLJ3zm3dbfZXQA7Xrp8ShHzOn4hJUhEMMhLZE1Kh22tPNaaWiY+2OUezPyWXInNqHqmgPgXwkQfq568fTMyS8JQKSgnaqXPvYYH4JnbwDGsb9heKg2PCcjM9+Otl4go3gieGK0lRgzT4yRAeSm8FDhVwqVIfBpcime2dH67AJpwFvkoeA438VAsQCSlTJIAKBRtA1uPx8+PI5UzKl6EYsNQO3h2GEdRfjrbwgTqXLCndGV3eQUqBX1skVp8JYwdGYrQcvJr88Ryi1V8EKRtfeChndVQmXHq0p02v/u5fr03DCNJrNMUTBZ5MlC6SxEx6ye30xvezu0z89FSeEiz3jbvc4XOGyueL7B2QqzJBwVLJprz7iw07EWyIo8FacPhGob2+Aj3j9QMzQTFh5166G59byHrf+X3ksV9PFajuROCEepTACQ6GpuFM2iQwvoB2UCTdJZbQ+AERz2bHazzftl6vp4/fP335ieFgsZ3NsIKoQ6OKalb0Th6nPeH3czPGS4qc/AD0yrpk= -->
+<!-- FAST2 31310c4460ff7232831948d00528b3a70bebe0500d7a05b622a751d68da6ce49:eNq9VlFTHDcM/i/7WuNatixb9waBJExSYI6DknbycIVNoFw45u5Ihsnw3/tpd7m7pO2004cODBJry5I+fZL9tZku5x+aURNDlB2KO1Eb1/w2XbbN6O5hNoM+n98um9HXZnyzvDV5OV1eNyMKIbjmQ9tiDcp1O7vC4pNr7tvp7fPyfXt3dXP3sV94uFu2q9Wsxb5f37vm83T20PYbPbZ+mS+WKxyFjadfpotP33rqtgzO/N+46xb+pcdvXHpzOllMr9rF/+31PH7n8R8g/Y++nrD18rq97App+vzmrhmtFg+ta66mN7NHi2Jv8uLHs9N9nJQDx+przY6VavQxu5xDYk9RyRFFkMUln2J0XFWKz0XePw1H3baP23Sqk5hGWfH7QwijEMCuD/PFpynCisjxZrmaLx776K/nD4uNNbwo2Xb73EUID79Dv5vO+v2z1kq27P/5NF08Z3f/MDP6fm12d88PhpSUfMrZaUXUqp3CrMkJZR8TM1VRDfiDo3b3dwergIxjLexMyRQ491pWFzPwyCELa1BOGs1wvLc2DJqrGIQwCCENksnFJMkzzmAVKhSrGZ7vXjxj7wE18PYig8jR1Rh8SjCCs4pDzGZvd7JxJlHFXECpMZZeTVlhjUKFkrRWQZ4qGrOY9YvXgzXV4AviBAIeeZmQvsqehSt8CpMkA2bv+OjNs5WvnNudII68hrVGg1Z9yVJZWahSLVLMes0vnIp6FDV+AXMUwLTIyRdCBEGTZss3g2E5iUH7Yny+VZMqqS9FAsi9Ik7BQw2SlYpE4UAw2z9+dbBBiVFj7sHhImBYr9VQCYzI7EMKqiniA0rWmW8wzpRKIDPOkWsnrFCq6mEfA2kqORhMB5M1tkYStRApVzBQO4W9MDJGGujSqjkWQcrceXx5+HbtEbAH7vLkBNJIrzGSs6ICKvRp1lwyB4Po1XiLEJQi9YwARiSDgg4Adr4I8gSLCjgRGaav3508w4RuRn+IE6SVCQZQ0OZokwCPMaXAtRS2WN/uH68dRurQxGSo0oEUI+JzSB2dkHLhgrLgm5kdrllUQDEVV5AMfrIp2OrAUZ9QRZSDGHTunG3YA75mkCypV8wnx5abgLGId2B9KWjMZKAcH20FSZxD35GQiXvFAAR3injgqZhnwDOZx5Pdi1eDKc5E9ZBXkiBQIKn4qMDFukdLFKNqNpqfHKyxRJG46wcoJQ9a7SRgFnRVwHjNNaH6Znm8qX3Ifa9a4TJ21thrMcJ78FpQPyDEmA7IAMbjg6P9g/HaXiuBmWjJQJFSJ1mKUy/oS4mFURDkYgGfvj7cWwccZAiTKH+ngWUeAwUhawUdu2RP37zbai/OpesoKDH1bcY2IB1jllBMMaA94TWppXu6TjdXLwX1EBSkpmgyMcrpKtrbVxQ0JQXBjD2nZ4h3axRkrV3/h6KdpJTQk0ZEJbADgwHWsJuMz346WduViNaxCMEUm+pWXQJ1YzA2Kual1oK+KSWRtfTZ0bNP9mjUaFejr7GiLJBgRnEZjKhZBFMCDZKLzeifD19uQg21Usc53APUy+7/gI0X463YRHkITalXMAnZYawLcLSLJdpkzZbWxeSXjQeM8dqhgTtAeomTKihrd1TPl378v3v5nA8xhpDNJYwk3wnc/H3x7EpfTC+7q/RPr8QJhRHLKKBlcWtu3e7925ELEUY8CNy0Vx/xYQehs+Au1ZwRHdCw2/8j3j2YYiHBdXPXroaH1vIe9/1fGCxX08VqO4w0CTTiOAI1MfGQ/zqM4emzg/KUgkuIuBIuDS6WVPv5pv1yNX38/t3bLwwviuVsjgMypiEmv2tW9kAclj7j2XEzxxOKnv4A64KtCw== -->
